@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+issue9.pdf
+issue9.txt
+issue9-dictionary.json
