@@ -8,31 +8,37 @@ Give your agent a shared set of writing rules for runbooks, technical replies, a
 
 ## Install
 
-On Linux or macOS, make sure you have Python 3.10 or later and Poppler’s `pdftotext`. Download or clone this repository. From the repository directory, run:
+In Codex on Linux or macOS, paste this prompt. Access to this repository is required while it is private:
 
-```sh
-./install.sh
-```
+> Install the ASD-STE100 skill from https://github.com/tomassurin/asd-ste100-skill. Set up the official Issue 9 reference.
 
-The installer downloads ASD-STE100 Issue 9 from ASD, checks the PDF’s SHA-256 digest, and extracts the reference and dictionary on your computer. It then links the skill into `~/.agents/skills`, a Codex skill location. Keep the repository at its current path while you use the link. To use another agent’s skill directory, pass `--skills-dir PATH`. [Codex skill locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+Codex can follow the setup steps below. It checks the tools, fetches the reference, and registers the skill.
 
 ## Use the skill
 
 In a new Codex chat, try this on an existing runbook:
 
-> $asd-ste100 Rewrite this runbook. Keep every condition and requirement.
+> $asd-ste100 Rewrite this runbook.
 
 For regular use in a project, add this to its `AGENTS.md`:
 
-> Use the asd-ste100 skill for technical replies, procedures, and handoffs. Keep the meaning, uncertainty, requirement strength, and exact technical identifiers.
+> Use the asd-ste100 skill for technical replies, procedures, and handoffs.
 
 [Skill instructions](skills/asd-ste100/SKILL.md) · [Rule coverage](skills/asd-ste100/references/coverage.md)
 
 ## Reference files
 
-ASD limits redistribution of Issue 9, so the installer fetches the reference directly from ASD. The extracted text and dictionary stay in `$XDG_DATA_HOME/asd-ste100`, or `~/.local/share/asd-ste100` by default. They are available for local rule and vocabulary lookups after installation. [ASD’s copyright notice](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=2)
+ASD limits redistribution of Issue 9, so the setup fetches the reference directly from ASD. The extracted text and dictionary stay in `$XDG_DATA_HOME/asd-ste100`, or `~/.local/share/asd-ste100` by default. They are available for local rule and vocabulary lookups after installation. [ASD’s copyright notice](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=2)
 
-Run `./install.sh` again to refresh the local reference. If ASD changes the PDF, review the new document before you update the pinned digest. Use the applicable rules and dictionary in Issue 9 for a formal compliance check.
+Use the install prompt again to refresh the local reference. If ASD changes the PDF, review the new document before you update the pinned digest. Use the applicable rules and dictionary in Issue 9 for a formal compliance check.
+
+## Setup steps for Codex
+
+1. Clone this repository to a persistent local directory, or reuse an existing checkout. Resolve the absolute path to [the skill directory](skills/asd-ste100/). The default destination is `~/.agents/skills/asd-ste100`. If the user selects another skill directory, use that destination instead. Reuse an existing link to this checkout. If another file, directory, or link occupies the destination, report the conflict and stop. [Codex skill locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+2. Check for Python 3.10 or later and Poppler’s `pdftotext`. Use the system package manager to install missing tools if permitted. If you need approval, request it before making system changes. Check both tools again before you continue.
+3. From the repository root, run `python3 skills/asd-ste100/scripts/standard.py install`. The helper downloads Issue 9 from ASD, verifies the pinned SHA-256 digest, and extracts the reference and dictionary locally. If it fails, report the error and stop.
+4. If the destination is absent, create its parent directory. Use Python’s `Path.symlink_to` to link the destination to the absolute skill path. If another installation appears during setup, report the conflict. Keep this checkout at its current path while the link is in use.
+5. Verify that the destination contains `SKILL.md`. Check for `issue9.txt` and `issue9-dictionary.json` in the directory printed by the helper. Report both locations and tell the user to open a new Codex chat.
 
 ## Research
 
@@ -41,9 +47,3 @@ Run `./install.sh` again to refresh the local reference. If ASD changes the PDF,
 - Ellinger and Groh found that general requests for simpler language made ambiguous references harder for the tested models to handle. [It Depends](https://aclanthology.org/2025.uncertainlp-main.20/)
 
 These studies did not measure this skill’s effect on agent accuracy, time, or token use.
-
-## Tests
-
-```sh
-python3 -m unittest discover -s skills/asd-ste100/tests -v
-```
