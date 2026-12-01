@@ -6,9 +6,25 @@ Give your agent a shared set of writing rules for runbooks, technical replies, a
 >
 > After: “If the deployment fails, examine the logs before you retry.”
 
+## What is ASD-STE100?
+
+ASD-STE100 Simplified Technical English is a controlled form of English for technical documentation. It was developed for aerospace maintenance, where readers need to understand instructions accurately, often in a second language. The standard combines writing rules with a dictionary of approved words. [Official ASD-STE100 website](https://www.asd-ste100.org/)
+
+The rules guide sentence structure, instructions, descriptions, and warnings. They favor direct actions, clear conditions, short sentences, and consistent names. The dictionary specifies the approved meanings and parts of speech for each word. The standard also permits technical names and verbs under defined rules, so writers can retain the terms their field requires.
+
+This skill applies Issue 9 guidance to agent replies, runbooks, and handoffs. The aim is to make the next action easier to find while keeping the original meaning. For example, an optional action must remain optional after a rewrite. The agent can consult the locally installed standard when it needs the detailed rules or dictionary entries.
+
+### Research
+
+- Shubert et al. found that Simplified English helped readers understand complex maintenance procedures and find information. Completion times were similar. [The Comprehensibility of Simplified English in Procedures](https://doi.org/10.2190/WG69-D74B-4DLL-2WBK)
+- Wang and Friginal found trade-offs between simpler language and features that help readers connect ideas. [Simplified Technical English in Aviation](https://animorepository.dlsu.edu.ph/jeal/vol4/iss2/1/)
+- Ellinger and Groh found that general requests for simpler language made ambiguous references harder for the tested models to handle. [It Depends](https://aclanthology.org/2025.uncertainlp-main.20/)
+
+These studies did not measure this skill’s effect on agent accuracy, time, or token use.
+
 ## Install
 
-In Codex on Linux or macOS, paste this prompt. Access to this repository is required while it is private:
+In Codex on Linux or macOS, paste this prompt:
 
 > Install the ASD-STE100 skill from https://github.com/tomassurin/asd-ste100-skill. Set up the official Issue 9 reference.
 
@@ -39,14 +55,6 @@ Use the install prompt again to refresh the local reference. If ASD changes the 
 3. From the repository root, run `python3 skills/asd-ste100/scripts/standard.py install`. The helper downloads Issue 9 from ASD, verifies the pinned SHA-256 digest, and extracts the reference and dictionary locally. If it fails, report the error and stop.
 4. If the destination is absent, create its parent directory. Use Python’s `Path.symlink_to` to link the destination to the absolute skill path. If another installation appears during setup, report the conflict. Keep this checkout at its current path while the link is in use.
 5. Verify that the destination contains `SKILL.md`. Check for `issue9.txt` and `issue9-dictionary.json` in the directory printed by the helper. Report both locations and tell the user to open a new Codex chat.
-
-## Research
-
-- Shubert et al. found that Simplified English helped readers understand complex maintenance procedures and find information. Completion times were similar. [The Comprehensibility of Simplified English in Procedures](https://doi.org/10.2190/WG69-D74B-4DLL-2WBK)
-- Wang and Friginal found trade-offs between simpler language and features that help readers connect ideas. [Simplified Technical English in Aviation](https://animorepository.dlsu.edu.ph/jeal/vol4/iss2/1/)
-- Ellinger and Groh found that general requests for simpler language made ambiguous references harder for the tested models to handle. [It Depends](https://aclanthology.org/2025.uncertainlp-main.20/)
-
-These studies did not measure this skill’s effect on agent accuracy, time, or token use.
 
 ## License and independent-project notice
 
