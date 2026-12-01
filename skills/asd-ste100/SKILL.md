@@ -1,5 +1,6 @@
 ---
 name: asd-ste100
+license: MIT
 description: Use ASD-STE100 Issue 9 to write English. Use this skill for technical descriptions and procedures.
 compatibility: Python 3.10+ for reference tools. Reference setup also needs Poppler (pdftotext) and network access to asd-ste100.org.
 ---

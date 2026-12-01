@@ -47,3 +47,11 @@ Use the install prompt again to refresh the local reference. If ASD changes the 
 - Ellinger and Groh found that general requests for simpler language made ambiguous references harder for the tested models to handle. [It Depends](https://aclanthology.org/2025.uncertainlp-main.20/)
 
 These studies did not measure this skill’s effect on agent accuracy, time, or token use.
+
+## License and independent-project notice
+
+The original code and documentation in this repository are available under the [MIT license](LICENSE).
+
+This project is independently maintained and has no affiliation with or endorsement from ASD. The skill and its checks do not certify compliance with ASD-STE100.
+
+ASD owns the copyright in the ASD-STE100 standard and the registered ASD-STE100 Simplified Technical English trademark. The MIT license covers only this project’s original material. The official standard and its extracted reference text and dictionary remain subject to ASD’s terms. [ASD copyright and usage terms](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf#page=2)
