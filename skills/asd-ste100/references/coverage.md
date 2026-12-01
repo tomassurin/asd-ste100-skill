@@ -30,7 +30,7 @@ This map lists all 53 writing rules. For a formal check, read the applicable rul
 | 3.4 | Auxiliary constructions | Review for some perfect constructions |
 | 3.5 | Verb-derived -ing forms and exceptions | Review for words ending in -ing |
 | 3.6 | Voice and unknown actor exception | Review for some passive patterns |
-| 3.7 | Actions expressed with verbs | Manual |
+| 3.7 | Actions expressed with verbs | Review for selected action noun phrases, including inflected forms |
 | 4.1 | Sentence clarity | Manual |
 | 4.2 | Complete wording and contractions | Error for selected contractions only |
 | 4.3 | Complex information in lists | Manual |
@@ -39,8 +39,8 @@ This map lists all 53 writing rules. For a formal check, read the applicable rul
 | 5.1 | Procedural sentence length | Review for explicit procedure mode |
 | 5.2 | Instructions and simultaneous actions | Manual |
 | 5.3 | Command form | Manual |
-| 5.4 | Initial condition and comma | Manual |
-| 5.5 | Informational notes | Manual |
+| 5.4 | Initial condition and comma | Review for selected commands with trailing if, unless, or when in procedure mode |
+| 5.5 | Informational notes | Review for selected commands in inline Note: or Notes: blocks |
 | 6.1 | Gradual explanation | Manual |
 | 6.2 | Logical structure | Manual |
 | 6.3 | Descriptive sentence length | Review for explicit description mode |
@@ -69,3 +69,13 @@ The parser checks Markdown paragraphs, nested lists, and tables with outer pipes
 Findings show the start of a prose block. Word counts are estimates. Use `--terms` for known names, titles, labels, and units. The term list does not approve vocabulary.
 
 Dictionary review matches listed single-word headwords. Review other forms and multi-word entries in the official text. Some contractions, including ambiguous apostrophe-s forms, need manual review.
+
+## Additional review checks
+
+Rule 3.7 flags selected phrases such as “perform an inspection,” “carry out a test,” and “make an adjustment.” It also matches their common verb inflections. It leaves the choice of a suitable approved verb to the reviewer.
+
+In procedure mode, rule 5.4 flags selected commands with a trailing “if,” “unless,” or “when” clause. The check cannot decide whether the reader needs the condition first. It does not check every command or detect missing commas in initial conditions.
+
+Rule 5.5 checks inline paragraphs labeled “Note:” or “Notes:” for selected commands at sentence starts. Informational statements and permission statements are left alone. Notes introduced by headings, block quotes, or separate paragraphs need manual review. Commands with other verbs or embedded initial conditions can also be missed.
+
+These checks produce review findings. They do not automatically rewrite text or change the default error threshold. Code and quoted text remain excluded.

@@ -19,7 +19,7 @@ Give the result first. Give the necessary data. Use short sentences. Include the
 
 Use the same name for the same item. If necessary, give the meaning of a term.
 
-Use the active voice. In descriptions, use the passive voice only if the actor is unknown. Use approved verbs to tell the reader what occurs or what to do. Use only the verb forms and tenses in section 3.
+Use the active voice. In descriptions, use the passive voice only if the actor is unknown. Use approved verbs to tell the reader what occurs or what to do. Use only the verb forms and tenses in section 3. Express actions with approved verbs instead of noun phrases such as “perform an inspection” when the meaning stays the same.
 
 Use each word in its approved meaning and part of speech. For technical nouns and verbs, refer to section 1. Use American English spelling. If there are other official directives, obey them.
 

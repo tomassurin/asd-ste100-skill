@@ -109,6 +109,62 @@ class LintTests(unittest.TestCase):
         findings = lint(source)["findings"]
         self.assertEqual([(f["line"], f["rule"]) for f in findings], [(4, "8.1")])
 
+    def test_action_noun_phrases_are_reviewed(self):
+        for phrase in (
+            "Perform an inspection of the valve.",
+            "Make an adjustment to the valve.",
+            "Carry out a test of the valve.",
+            "The worker performed an inspection.",
+            "She made an adjustment.",
+        ):
+            with self.subTest(phrase=phrase):
+                findings = lint(phrase)["findings"]
+                self.assertIn("3.7", {finding["rule"] for finding in findings})
+                self.assertTrue(
+                    all(finding["severity"] == "review" for finding in findings)
+                )
+        self.assertNotIn("3.7", self.rules("Inspect the valve. The inspection passed."))
+        self.assertNotIn(
+            "3.7", self.rules('Use `perform an inspection`. Read "make an adjustment".')
+        )
+
+    def test_trailing_conditions_are_reviewed_only_for_commands_in_procedures(self):
+        for text in (
+            "Stop the pump if the valve leaks.",
+            "Do not open the cover unless the power is off.",
+            "Close the cover when the task is complete.",
+        ):
+            with self.subTest(text=text):
+                self.assertIn("5.4", self.rules(text, mode="procedure"))
+                self.assertNotIn("5.4", self.rules(text))
+        for text in (
+            "If the valve leaks, stop the pump.",
+            "You can stop the pump if the valve leaks.",
+            "The indicator is red when the pump stops.",
+            "Check `if (ready)`.",
+        ):
+            with self.subTest(text=text):
+                self.assertNotIn("5.4", self.rules(text, mode="procedure"))
+
+    def test_commands_in_inline_notes_are_reviewed(self):
+        for text in (
+            "Note: Remove the cover.",
+            "NOTE: The pump is off. Open the valve.",
+            "- **Note:** Do not open the cover.",
+        ):
+            with self.subTest(text=text):
+                self.assertIn("5.5", self.rules(text))
+        for text in (
+            "Note: The cover is open.",
+            "Note: You can remove the cover.",
+            "Note: Readings are available.",
+            'Note: The label is "Remove the cover".',
+            "Remove the cover.",
+        ):
+            with self.subTest(text=text):
+                self.assertNotIn("5.5", self.rules(text))
+        self.assertNotIn("5.5", self.rules("> Note: Remove the cover."))
+
     def test_parentheses_quotes_measurements_hyphens(self):
         cases = {
             "The unit weighs 20 kg.": 4,
@@ -162,6 +218,19 @@ class ProcessTests(unittest.TestCase):
         self.assertEqual(
             self.run_cli("--fail-on", "never", text="Do this; stop.").returncode, 0
         )
+
+    def test_added_review_checks_keep_default_exit_behavior(self):
+        text = (
+            "Note: Remove the cover. Perform an inspection. Stop the pump if it leaks."
+        )
+        result = self.run_cli("--json", "--mode", "procedure", text=text)
+        self.assertEqual(result.returncode, 0)
+        findings = json.loads(result.stdout)[0]["findings"]
+        self.assertEqual(
+            {finding["rule"] for finding in findings}, {"3.7", "5.4", "5.5"}
+        )
+        self.assertTrue(all(finding["severity"] == "review" for finding in findings))
+        self.assertEqual(self.run_cli("--fail-on", "review", text=text).returncode, 1)
 
     def test_missing_file_and_invalid_terms_fail_explicitly(self):
         self.assertEqual(self.run_cli("/nonexistent/ste-lint-input.md").returncode, 2)

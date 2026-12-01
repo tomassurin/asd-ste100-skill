@@ -12,6 +12,22 @@ from ste_dictionary import candidates
 from ste_text import blocks, protected, sentences, word_count
 
 
+# These patterns identify candidates for review, not complete grammatical forms.
+ACTION_NOUN = re.compile(
+    r"\b(?:(?:perform|performs|performed|performing|carry out|carries out|carried out|carrying out)"
+    r"\s+(?:a|an|the)\s+(?:inspection|test|check)|"
+    r"(?:make|makes|made|making)\s+(?:a|an|the)\s+(?:adjustment|connection))\b",
+    re.IGNORECASE,
+)
+COMMAND_START = re.compile(
+    r"^(?:please\s+)?(?:do\s+not\s+)?"
+    r"(?:check|close|collect|connect|disconnect|examine|install|keep|open|read|"
+    r"record|remove|replace|set|start|stop|tighten|use|verify)\b",
+    re.IGNORECASE,
+)
+INLINE_NOTE = re.compile(r"^notes?\s*:\s*", re.IGNORECASE)
+
+
 def lint(text, mode="description", terms=(), dictionary=None):
     findings = []
 
@@ -81,7 +97,34 @@ def lint(text, mode="description", terms=(), dictionary=None):
                 "review",
                 "Check this possible phrasal verb and its approved meaning.",
             )
+        if ACTION_NOUN.search(clean):
+            add(
+                line,
+                "3.7",
+                "review",
+                "Check this action noun phrase. Use an approved action verb where it preserves the meaning.",
+            )
+        note = INLINE_NOTE.match(clean)
+        note_parts = sentences(clean[note.end() :]) if note else []
+        if any(COMMAND_START.match(part) for part in note_parts):
+            add(
+                line,
+                "5.5",
+                "review",
+                "Check this possible instruction in a note. Put required actions in the procedure.",
+            )
         parts = sentences(paragraph)
+        if mode == "procedure":
+            for part in parts:
+                if COMMAND_START.match(part) and re.search(
+                    r"\b(?:if|unless|when)\b", part, re.IGNORECASE
+                ):
+                    add(
+                        line,
+                        "5.4",
+                        "review",
+                        "Check this trailing condition. Put it first if the reader must know it before the action.",
+                    )
         if mode == "description" and len(parts) > 6:
             add(
                 line,
